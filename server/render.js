@@ -6,8 +6,8 @@ function escapeHtml(str) {
 }
 
 function renderMeta(page) {
-  const title = escapeHtml(page.title);
-  const desc = escapeHtml(page.description);
+  const title = escapeHtml(page.seo_title || page.title);
+  const desc = escapeHtml(page.seo_description || page.description);
   const ogImage = page.og_image ? `<meta property="og:image" content="${escapeHtml(page.og_image)}">` : '';
   return `
     <title>${title} — ${escapeHtml(SITE_TITLE)}</title>
@@ -26,7 +26,7 @@ function renderLanding(page) {
   const sectionsHtml = sections.map(s => {
     const style = s.background ? `background:${escapeHtml(s.background)};` : '';
     const cls = s.class || s.type || 'section';
-    return `<section class="${escapeHtml(cls)}" style="${style}">${s.html || ''}</section>`;
+    return `<section class="${escapeHtml(cls)}" style="${style}">${s.html || s.content || ''}</section>`;
   }).join('\n');
 
   const customCss = config.css || '';
@@ -57,7 +57,7 @@ function renderSlides(page) {
   const config = typeof page.config === 'string' ? JSON.parse(page.config) : page.config;
   const slides = typeof page.content === 'string' ? JSON.parse(page.content) : page.content;
 
-  const slidesHtml = slides.map(s => `<section>${s.html || ''}</section>`).join('\n');
+  const slidesHtml = slides.map(s => `<section>${s.html || s.content || ''}</section>`).join('\n');
   const theme = config.theme || 'white';
   const customCss = config.css || '';
 
