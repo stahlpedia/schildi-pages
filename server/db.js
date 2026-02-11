@@ -20,9 +20,18 @@ db.exec(`
     config TEXT DEFAULT '{}',
     content TEXT DEFAULT '[]',
     published INTEGER DEFAULT 1,
+    ai_prompt TEXT DEFAULT '',
+    seo_title TEXT DEFAULT '',
+    seo_description TEXT DEFAULT '',
     created_at TEXT DEFAULT (datetime('now')),
     updated_at TEXT DEFAULT (datetime('now'))
   )
 `);
+
+// Migration: add columns if missing (existing DBs)
+const columns = db.prepare("PRAGMA table_info(pages)").all().map(c => c.name);
+if (!columns.includes('ai_prompt')) db.exec("ALTER TABLE pages ADD COLUMN ai_prompt TEXT DEFAULT ''");
+if (!columns.includes('seo_title')) db.exec("ALTER TABLE pages ADD COLUMN seo_title TEXT DEFAULT ''");
+if (!columns.includes('seo_description')) db.exec("ALTER TABLE pages ADD COLUMN seo_description TEXT DEFAULT ''");
 
 module.exports = db;

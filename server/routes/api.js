@@ -28,13 +28,13 @@ router.get('/pages/:slug', (req, res) => {
 
 // Create page
 router.post('/pages', (req, res) => {
-  const { slug, type = 'landing', title, description = '', og_image = '', config = {}, content = [], published = true } = req.body;
+  const { slug, type = 'landing', title, description = '', og_image = '', config = {}, content = [], published = true, ai_prompt = '', seo_title = '', seo_description = '' } = req.body;
   if (!slug || !title) return res.status(400).json({ error: 'slug and title required' });
 
   try {
     const result = db.prepare(
-      'INSERT INTO pages (slug, type, title, description, og_image, config, content, published) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
-    ).run(slug, type, title, description, og_image, JSON.stringify(config), JSON.stringify(content), published ? 1 : 0);
+      'INSERT INTO pages (slug, type, title, description, og_image, config, content, published, ai_prompt, seo_title, seo_description) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+    ).run(slug, type, title, description, og_image, JSON.stringify(config), JSON.stringify(content), published ? 1 : 0, ai_prompt, seo_title, seo_description);
     res.status(201).json({ id: result.lastInsertRowid, slug });
   } catch (err) {
     if (err.message.includes('UNIQUE')) return res.status(409).json({ error: 'Slug already exists' });
@@ -47,7 +47,7 @@ router.put('/pages/:slug', (req, res) => {
   const page = db.prepare('SELECT id FROM pages WHERE slug = ?').get(req.params.slug);
   if (!page) return res.status(404).json({ error: 'Page not found' });
 
-  const { title, description, og_image, config, content, published, type, slug: newSlug } = req.body;
+  const { title, description, og_image, config, content, published, type, slug: newSlug, ai_prompt, seo_title, seo_description } = req.body;
   const updates = [];
   const values = [];
 
@@ -59,6 +59,9 @@ router.put('/pages/:slug', (req, res) => {
   if (published !== undefined) { updates.push('published = ?'); values.push(published ? 1 : 0); }
   if (type !== undefined) { updates.push('type = ?'); values.push(type); }
   if (newSlug !== undefined) { updates.push('slug = ?'); values.push(newSlug); }
+  if (ai_prompt !== undefined) { updates.push('ai_prompt = ?'); values.push(ai_prompt); }
+  if (seo_title !== undefined) { updates.push('seo_title = ?'); values.push(seo_title); }
+  if (seo_description !== undefined) { updates.push('seo_description = ?'); values.push(seo_description); }
 
   if (updates.length === 0) return res.status(400).json({ error: 'No fields to update' });
 
