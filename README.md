@@ -16,12 +16,17 @@ Landingpages & Slide-Präsentationen als eigenständiger Docker-Container.
 ### Docker (empfohlen)
 
 ```bash
+# Image von GHCR pullen
+docker pull ghcr.io/stahlpedia/schildi-pages:latest
+
 # .env Datei erstellen
 cp .env.example .env
 # API_KEY setzen!
 
 docker compose up -d
 ```
+
+> **Image:** `ghcr.io/stahlpedia/schildi-pages:latest` (Multi-Arch: amd64 + arm64)
 
 ### Lokal
 
