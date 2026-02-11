@@ -1,0 +1,17 @@
+services:
+  schildi-pages:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - API_KEY=${API_KEY}
+      - SITE_TITLE=${SITE_TITLE:-My Pages}
+      - BASE_URL=${BASE_URL:-}
+      - INDEX_MODE=${INDEX_MODE:-list}
+    volumes:
+      - pages-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  pages-data:

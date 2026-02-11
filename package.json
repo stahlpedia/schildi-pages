@@ -1,0 +1,20 @@
+{
+  "name": "schildi-pages",
+  "version": "1.0.0",
+  "description": "Landingpages & Slide-Präsentationen als eigenständiger Container 🐢",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "lint": "eslint server/"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.7.0",
+    "express": "^4.21.0",
+    "dotenv": "^16.4.5",
+    "puppeteer": "^23.0.0"
+  },
+  "devDependencies": {
+    "eslint": "^9.0.0"
+  },
+  "license": "MIT"
+}
